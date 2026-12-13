@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import LanguageLink from "./LanguageLink";
 
 /** Legal links shown on every page, including the QR-code label pages. */
 export async function LegalLinks({ locale }: { locale: string }) {
@@ -48,6 +49,7 @@ export default async function Footer({ locale }: { locale: string }) {
       </div>
       <div className="max-w-7xl mx-auto px-6 mt-8 pt-6 border-t border-white/10 flex flex-col items-center gap-3 text-xs text-center">
         <LegalLinks locale={locale} />
+        <LanguageLink locale={locale} />
         <p>{tLegal("health_warning")}</p>
       </div>
     </footer>

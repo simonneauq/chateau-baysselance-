@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getWine, publishedWines } from "@/lib/wines";
 import WineSheet from "@/components/WineSheet";
 import { LegalLinks } from "@/components/Footer";
+import LanguageLink from "@/components/LanguageLink";
 
 export function generateStaticParams() {
   return publishedWines.map((wine) => ({ slug: wine.slug }));
@@ -58,6 +59,7 @@ export default async function WineLabelPage({
       >
         <p>AOC Graves · Landiras, Gironde</p>
         <LegalLinks locale={locale} />
+        <LanguageLink locale={locale} />
         <p>{tLegal("health_warning")}</p>
       </footer>
     </div>

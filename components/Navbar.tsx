@@ -55,7 +55,7 @@ export default function Navbar({ locale }: { locale: string }) {
         </nav>
 
         {/* Mobile controls */}
-        <div className="flex lg:hidden items-center gap-4">
+        <div className="flex lg:hidden items-center">
           {/* Zone tactile d'au moins 44 x 44 px (recommandation Apple/WCAG) */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
@@ -73,13 +73,14 @@ export default function Navbar({ locale }: { locale: string }) {
       {/* Mobile menu */}
       {menuOpen && (
         <div style={{ backgroundColor: "var(--green-deep)" }} className="lg:hidden border-t border-white/10">
-          <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-4">
+          {/* Chaque lien fait au moins 44 px de haut (zone tactile) */}
+          <nav className="max-w-7xl mx-auto px-6 py-2 flex flex-col">
             {links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setMenuOpen(false)}
-                className={`text-sm tracking-wide ${
+                className={`flex min-h-[44px] items-center text-sm tracking-wide ${
                   isActive(l.href) ? "text-[var(--gold)]" : "text-white/80"
                 }`}
               >
