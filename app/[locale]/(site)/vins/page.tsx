@@ -4,18 +4,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { publishedWines } from "@/lib/wines";
 
-export const metadata: Metadata = {
-  title: "Les Vins",
-  description:
-    "AOC Graves blanc sec et moelleux botrytisé, pétillant naturel IGP Atlantique, rosé de gastronomie, appassimento et vin muté. La gamme du Château Baysselance.",
-  alternates: {
-    languages: { fr: "/fr/vins", en: "/en/vins" },
-  },
-  openGraph: {
-    title: "Les Vins — Château Baysselance",
-    images: [{ url: "/photo_17.jpg", width: 1200, height: 800 }],
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const title = t("vins_title");
+  return {
+    title,
+    description:
+      "AOC Graves blanc sec et moelleux botrytisé, pétillant naturel IGP Atlantique, rosé de gastronomie, appassimento et vin muté. La gamme du Château Baysselance.",
+    alternates: {
+      languages: { fr: "/fr/vins", en: "/en/vins" },
+    },
+    openGraph: {
+      title: `${title} — Château Baysselance`,
+      images: [{ url: "/photo_17.jpg", width: 1200, height: 800 }],
+    },
+  };
+}
 
 export default async function VinsPage({
   params,
@@ -97,7 +106,7 @@ export default async function VinsPage({
   };
 
   return (
-    <div className="pt-20">
+    <div className="pt-[var(--nav-h)]">
       {/* Hero */}
       <section className="relative h-[55vh] min-h-[380px] flex items-end">
         <Image

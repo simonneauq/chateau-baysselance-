@@ -66,6 +66,7 @@ export default function ContactForm({ labels }: { labels: Labels }) {
           type="text"
           placeholder={labels.placeholderName}
           autoComplete="name"
+          defaultValue={state.values?.name}
           required
           className="w-full border-b border-[var(--stone)] bg-transparent py-2 text-sm focus:outline-none focus:border-[var(--green-deep)] transition-colors"
         />
@@ -84,6 +85,7 @@ export default function ContactForm({ labels }: { labels: Labels }) {
           type="email"
           placeholder={labels.placeholderEmail}
           autoComplete="email"
+          defaultValue={state.values?.email}
           required
           className="w-full border-b border-[var(--stone)] bg-transparent py-2 text-sm focus:outline-none focus:border-[var(--green-deep)] transition-colors"
         />
@@ -101,6 +103,7 @@ export default function ContactForm({ labels }: { labels: Labels }) {
           name="message"
           placeholder={labels.placeholderMessage}
           rows={5}
+          defaultValue={state.values?.message}
           required
           className="w-full border-b border-[var(--stone)] bg-transparent py-2 text-sm focus:outline-none focus:border-[var(--green-deep)] transition-colors resize-none"
         />

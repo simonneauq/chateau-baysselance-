@@ -12,6 +12,9 @@
   --charcoal: #2c2c2c;
   --stone: #6f6658;
   --fog: #f0ece4;
+  /* Hauteur de la barre de navigation fixe ; les pages intérieures la
+     réservent en haut (padding) pour ne pas laisser de bande vide. */
+  --nav-h: 60px;
 }
 
 * {

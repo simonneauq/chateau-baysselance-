@@ -164,5 +164,14 @@
     "press": "White grapes in the old wooden press",
     "horses_winter": "Teamwork with the draught horses in winter",
     "deer_estate": "Roe deer in the Château Baysselance vineyard"
+  },
+  "meta": {
+    "vignes_title": "Old Vines",
+    "terroirs_title": "Terroirs",
+    "philosophie_title": "Our Philosophy",
+    "vins_title": "The Wines",
+    "frederic_title": "Frédéric Baysselance",
+    "frederic_role": "Winemaker",
+    "contact_title": "Contact"
   }
 }

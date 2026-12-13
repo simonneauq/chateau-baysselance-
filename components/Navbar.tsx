@@ -30,7 +30,7 @@ export default function Navbar({ locale }: { locale: string }) {
       style={{ backgroundColor: "var(--green-deep)" }}
       className="fixed top-0 left-0 right-0 z-50"
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 h-[var(--nav-h)] flex items-center justify-between">
         {/* Logo */}
         <Link
           href={base}
@@ -70,9 +70,10 @@ export default function Navbar({ locale }: { locale: string }) {
           >
             {otherLocale.toUpperCase()}
           </Link>
+          {/* Zone tactile d'au moins 44 x 44 px (recommandation Apple/WCAG) */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="text-white p-1"
+            className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center text-white"
             aria-label="Menu"
             aria-expanded={menuOpen}
           >

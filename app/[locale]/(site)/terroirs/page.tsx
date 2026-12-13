@@ -2,18 +2,27 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  title: "Terroirs",
-  description:
-    "Quatre parcelles, quatre sols : Bardejats, Les Claux, Artigues. Un socle calcaire commun qui donne fraîcheur et minéralité aux vins du Château Baysselance.",
-  alternates: {
-    languages: { fr: "/fr/terroirs", en: "/en/terroirs" },
-  },
-  openGraph: {
-    title: "Terroirs — Château Baysselance",
-    images: [{ url: "/photo_14.jpg", width: 1200, height: 800 }],
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const title = t("terroirs_title");
+  return {
+    title,
+    description:
+      "Quatre parcelles, quatre sols : Bardejats, Les Claux, Artigues. Un socle calcaire commun qui donne fraîcheur et minéralité aux vins du Château Baysselance.",
+    alternates: {
+      languages: { fr: "/fr/terroirs", en: "/en/terroirs" },
+    },
+    openGraph: {
+      title: `${title} — Château Baysselance`,
+      images: [{ url: "/photo_14.jpg", width: 1200, height: 800 }],
+    },
+  };
+}
 
 export default async function TerroirsPage({
   params,
@@ -44,7 +53,7 @@ export default async function TerroirsPage({
   ];
 
   return (
-    <div className="pt-20">
+    <div className="pt-[var(--nav-h)]">
       {/* Hero */}
       {/* TODO: remplacer par une photo de coupe de sol ou de parcelle (juin) */}
       <section className="relative h-[60vh] min-h-[400px] flex items-end">

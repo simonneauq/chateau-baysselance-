@@ -4,18 +4,27 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contactez le Château Baysselance — domaine viticole en AOC Graves à Landiras, Gironde.",
-  alternates: {
-    languages: { fr: "/fr/contact", en: "/en/contact" },
-  },
-  openGraph: {
-    title: "Contact — Château Baysselance",
-    images: [{ url: "/photo_10.jpg", width: 1200, height: 800 }],
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const title = t("contact_title");
+  return {
+    title,
+    description:
+      "Contactez le Château Baysselance — domaine viticole en AOC Graves à Landiras, Gironde.",
+    alternates: {
+      languages: { fr: "/fr/contact", en: "/en/contact" },
+    },
+    openGraph: {
+      title: `${title} — Château Baysselance`,
+      images: [{ url: "/photo_10.jpg", width: 1200, height: 800 }],
+    },
+  };
+}
 
 export default async function ContactPage({
   params,
@@ -28,7 +37,7 @@ export default async function ContactPage({
   const tAlt = await getTranslations("alt");
 
   return (
-    <div className="pt-20">
+    <div className="pt-[var(--nav-h)]">
       {/* Hero */}
       <section className="relative h-[40vh] min-h-[300px] flex items-end">
         <Image

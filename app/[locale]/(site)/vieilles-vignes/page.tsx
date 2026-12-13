@@ -2,18 +2,27 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  title: "Vieilles Vignes",
-  description:
-    "Le patrimoine des vieilles vignes du Château Baysselance : sélection massale, enracinement profond, rendements naturellement maîtrisés. AOC Graves, Landiras.",
-  alternates: {
-    languages: { fr: "/fr/vieilles-vignes", en: "/en/vieilles-vignes" },
-  },
-  openGraph: {
-    title: "Vieilles Vignes — Château Baysselance",
-    images: [{ url: "/photo_10.jpg", width: 1200, height: 800 }],
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const title = t("vignes_title");
+  return {
+    title,
+    description:
+      "Le patrimoine des vieilles vignes du Château Baysselance : sélection massale, enracinement profond, rendements naturellement maîtrisés. AOC Graves, Landiras.",
+    alternates: {
+      languages: { fr: "/fr/vieilles-vignes", en: "/en/vieilles-vignes" },
+    },
+    openGraph: {
+      title: `${title} — Château Baysselance`,
+      images: [{ url: "/photo_10.jpg", width: 1200, height: 800 }],
+    },
+  };
+}
 
 export default async function VieuillesVignesPage({
   params,
@@ -26,7 +35,7 @@ export default async function VieuillesVignesPage({
   const tAlt = await getTranslations("alt");
 
   return (
-    <div className="pt-20">
+    <div className="pt-[var(--nav-h)]">
       {/* Hero */}
       <section className="relative h-[60vh] min-h-[400px] flex items-end">
         <Image

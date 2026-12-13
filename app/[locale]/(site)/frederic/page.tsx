@@ -2,18 +2,27 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  title: "Frédéric Baysselance",
-  description:
-    "Frédéric Baysselance, vigneron à Landiras. Un projet né en 2024, des vieilles vignes reprises avec soin, un travail au cheval et une démarche de certification biologique.",
-  alternates: {
-    languages: { fr: "/fr/frederic", en: "/en/frederic" },
-  },
-  openGraph: {
-    title: "Frédéric Baysselance — Vigneron",
-    images: [{ url: "/photo_15.jpg", width: 1200, height: 800 }],
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const title = t("frederic_title");
+  return {
+    title,
+    description:
+      "Frédéric Baysselance, vigneron à Landiras. Un projet né en 2024, des vieilles vignes reprises avec soin, un travail au cheval et une démarche de certification biologique.",
+    alternates: {
+      languages: { fr: "/fr/frederic", en: "/en/frederic" },
+    },
+    openGraph: {
+      title: `${title} — ${t("frederic_role")}`,
+      images: [{ url: "/photo_15.jpg", width: 1200, height: 800 }],
+    },
+  };
+}
 
 export default async function FredericPage({
   params,
@@ -26,7 +35,7 @@ export default async function FredericPage({
   const tAlt = await getTranslations("alt");
 
   return (
-    <div className="pt-20">
+    <div className="pt-[var(--nav-h)]">
       {/* Hero portrait */}
       <section className="relative h-[65vh] min-h-[450px] flex items-end">
         <Image

@@ -2,18 +2,27 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  title: "Notre Philosophie",
-  description:
-    "Travail au cheval, enherbement, décoctions de plantes, certification biologique en cours. Une viticulture respectueuse du vivant au Château Baysselance.",
-  alternates: {
-    languages: { fr: "/fr/philosophie", en: "/en/philosophie" },
-  },
-  openGraph: {
-    title: "Notre Philosophie — Château Baysselance",
-    images: [{ url: "/photo_8.jpg", width: 1200, height: 800 }],
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const title = t("philosophie_title");
+  return {
+    title,
+    description:
+      "Travail au cheval, enherbement, décoctions de plantes, certification biologique en cours. Une viticulture respectueuse du vivant au Château Baysselance.",
+    alternates: {
+      languages: { fr: "/fr/philosophie", en: "/en/philosophie" },
+    },
+    openGraph: {
+      title: `${title} — Château Baysselance`,
+      images: [{ url: "/photo_8.jpg", width: 1200, height: 800 }],
+    },
+  };
+}
 
 export default async function PhilosophiePage({
   params,
@@ -26,7 +35,7 @@ export default async function PhilosophiePage({
   const tAlt = await getTranslations("alt");
 
   return (
-    <div className="pt-20">
+    <div className="pt-[var(--nav-h)]">
       {/* Hero */}
       <section className="relative h-[60vh] min-h-[400px] flex items-end">
         <Image

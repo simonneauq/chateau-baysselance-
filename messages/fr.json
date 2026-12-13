@@ -164,5 +164,14 @@
     "press": "Raisins blancs dans le pressoir ancien en bois",
     "horses_winter": "Travail en équipe avec les chevaux de trait en hiver",
     "deer_estate": "Chevreuil dans les vignes du Château Baysselance"
+  },
+  "meta": {
+    "vignes_title": "Vieilles Vignes",
+    "terroirs_title": "Terroirs",
+    "philosophie_title": "Notre Philosophie",
+    "vins_title": "Les Vins",
+    "frederic_title": "Frédéric Baysselance",
+    "frederic_role": "Vigneron",
+    "contact_title": "Contact"
   }
 }
