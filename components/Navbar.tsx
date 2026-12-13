@@ -11,8 +11,6 @@ export default function Navbar({ locale }: { locale: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const base = `/${locale}`;
-  const otherLocale = locale === "fr" ? "en" : "fr";
-  const otherPath = pathname.replace(`/${locale}`, `/${otherLocale}`);
 
   const links = [
     { href: `${base}/vieilles-vignes`, label: t("vignes") },
@@ -54,22 +52,10 @@ export default function Navbar({ locale }: { locale: string }) {
               {l.label}
             </Link>
           ))}
-          <Link
-            href={otherPath}
-            className="ml-2 text-xs border border-white/30 text-white/70 hover:text-white hover:border-white/60 px-3 py-1 rounded transition-all"
-          >
-            {otherLocale.toUpperCase()}
-          </Link>
         </nav>
 
         {/* Mobile controls */}
         <div className="flex lg:hidden items-center gap-4">
-          <Link
-            href={otherPath}
-            className="text-xs border border-white/30 text-white/70 px-2 py-1 rounded"
-          >
-            {otherLocale.toUpperCase()}
-          </Link>
           {/* Zone tactile d'au moins 44 x 44 px (recommandation Apple/WCAG) */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}

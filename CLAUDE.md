@@ -19,7 +19,7 @@ The project root directory name contains capital letters/underscores — `create
 
 **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · next-intl v4 (FR/EN)
 
-**Routing:** All pages live under `app/[locale]/`. The `proxy.ts` file (replaces deprecated `middleware.ts`) handles locale detection and redirection via next-intl. Default locale is `fr`; also supports `en`.
+**Routing:** All pages live under `app/[locale]/`. The `proxy.ts` file (replaces deprecated `middleware.ts`) handles locale detection and redirection via next-intl. Default locale is `fr`; also supports `en`. The language is chosen automatically from the device's `Accept-Language` header on prefix-less URLs (`/`, `/vins`…): English → `/en`, anything else → `/fr`. `/fr/...` and `/en/...` URLs are served as-is. There is deliberately **no language switcher and no `NEXT_LOCALE` cookie** (`localeCookie: false`) to keep the site cookie-free; do not re-enable the cookie without updating the privacy policy.
 
 **i18n:** Translation strings are in `messages/fr.json` and `messages/en.json`. Keys map 1-to-1. New pages require entries in both files. Server components use `useTranslations()` from `next-intl`.
 
@@ -33,7 +33,7 @@ The project root directory name contains capital letters/underscores — `create
 - `/[locale]/contact` — Address + contact form
 - `/[locale]/mentions-legales` and `/[locale]/confidentialite` (privacy + `#cookies` section) — legal pages; content lives in the page files (FR/EN branches), `[À COMPLÉTER]` placeholders use `ToFill` from `components/LegalPage.tsx`
 
-**Components:** `Navbar.tsx` (client component — handles mobile menu + locale switcher) and `Footer.tsx` (server component; exports `LegalLinks`, also used on the `/etiquette` QR pages). Every page must show the legal links and the alcohol health warning (`legal.health_warning`).
+**Components:** `Navbar.tsx` (client component — handles the mobile menu; no locale switcher) and `Footer.tsx` (server component; exports `LegalLinks`, also used on the `/etiquette` QR pages). Every page must show the legal links and the alcohol health warning (`legal.health_warning`).
 
 **Photos:** 22 JPEG photos in `public/photo_1.jpg` → `photo_22.jpg`. Key assignments:
 - `photo_1` — sunset vineyard spring (homepage hero)
